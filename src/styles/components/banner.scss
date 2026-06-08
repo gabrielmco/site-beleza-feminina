@@ -1,84 +1,244 @@
 .main {
-  height: 50vh; //fallback option
-  height: calc(var(--vh, 1vh) * 50);
-  background-color: $white;
+  min-height: 100vh; //fallback option
+  min-height: calc(var(--vh, 1vh) * 100);
+  min-height: 100dvh;
+  background:
+    radial-gradient(circle at 12% 12%, rgba(201, 150, 142, 0.22), transparent 32%),
+    linear-gradient(110deg, #fffaf3 0%, #f8ede0 54%, #ead0bd 100%);
+  overflow: hidden;
+  position: relative;
+  .container,
+  .row {
+    min-height: inherit;
+  }
+  .main-image {
+    clip-path: inset(0 0 0 100%);
+    height: 100%;
+    visibility: hidden;
+    width: 54vw;
+    position: absolute;
+    top: 0;
+    right: 0;
+    opacity: 0.86;
+    transform-origin: right center;
+    will-change: clip-path, transform;
+    @include media("<=tablet") {
+      width: 70vw;
+      opacity: 0.48;
+    }
+    @include media("<=phone") {
+      width: 100vw;
+      opacity: 0.32;
+    }
+    &:after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, $white 0%, rgba(255, 250, 243, 0.7) 22%, transparent 62%);
+    }
+    img {
+      height: 100%;
+      width: 100%;
+      object-fit: cover;
+      object-position: center right;
+      transform: scale(1.02);
+    }
+  }
   .row {
     flex-direction: column;
     justify-content: center;
+    padding-top: 84px;
+    position: relative;
+    z-index: 2;
+    .main-eyebrow {
+      color: $plum;
+      font-size: 0.8rem;
+      letter-spacing: 0.2rem;
+      margin: 0 0 18px;
+      opacity: 0;
+      text-transform: uppercase;
+      font-weight: 600;
+      visibility: hidden;
+      @include media("<=phone") {
+        font-size: 0.68rem;
+        letter-spacing: 0.13rem;
+        margin-top: 8px;
+      }
+    }
     h2 {
-      font-size: 3rem;
-      line-height: 4.2rem;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(3rem, 5.35vw, 6.75rem);
+      line-height: 0.98;
       font-weight: 700;
       z-index: 10;
-      color: $white;
-      mix-blend-mode: difference;
+      color: $black;
+      margin: 0;
+      max-width: 900px;
+      text-wrap: balance;
       @include media("<=tablet") {
-        font-size: 2.4rem;
-        line-height: 3rem;
+        font-size: 3.4rem;
+        line-height: 3.3rem;
       }
       @include media("<=phone") {
-        margin-top: 72px;
-        font-size: 1.7rem;
-        line-height: 2.2rem;
+        font-size: 2.45rem;
+        line-height: 2.55rem;
       }
       .line {
-        margin-bottom: 8px;
-        height: 56px;
+        margin-bottom: 4px;
+        height: clamp(58px, 6.45vw, 116px);
         position: relative;
         overflow: hidden;
         @include media("<=tablet") {
-          height: 48px;
+          height: 66px;
         }
         @include media("<=phone") {
-          height: 32px;
+          height: 48px;
         }
         span {
+          left: 0;
+          opacity: 0;
           position: absolute;
+          top: 0;
+          visibility: hidden;
         }
       }
     }
+    .main-copy {
+      max-width: 500px;
+      color: rgba(23, 17, 15, 0.72);
+      font-size: 1.06rem;
+      line-height: 1.7;
+      margin: 16px 0 22px;
+      opacity: 0;
+      visibility: hidden;
+      @include media("<=phone") {
+        font-size: 0.96rem;
+        line-height: 1.5;
+        max-width: 88vw;
+      }
+    }
     .btn-row {
-      width: 256px;
+      opacity: 0;
+      width: 286px;
       position: relative;
       z-index: 2;
+      visibility: hidden;
       a {
-        font-size: 1.6rem;
-        color: $black;
+        font-size: 1rem;
+        color: $white;
+        background: $black;
+        border-radius: 2px;
+        padding: 13px 13px 13px 22px;
         text-decoration: none;
-        display: flex;
+        display: inline-flex;
         align-items: center;
+        gap: 12px;
         font-weight: 600;
-        @include media("<=tablet") {
-          font-size: 1.3rem;
-        }
+        min-height: 48px;
+        transition: transform 0.65s cubic-bezier(0.32, 0.72, 0, 1), background 0.65s cubic-bezier(0.32, 0.72, 0, 1), color 0.65s cubic-bezier(0.32, 0.72, 0, 1);
         @include media("<=phone") {
-          font-size: 1.1rem;
+          font-size: 0.92rem;
         }
         svg {
-          margin-left: 16px;
-          border: 2px solid $black;
-          padding: 12px;
-          height: 24px;
-          width: 24px;
-          border-radius: 100px;
-          transition: 0.4s ease-in-out;
-          @include media("<=tablet") {
-            padding: 6px;
-            width: 20px;
-            height: 20px;
-          }
-          @include media("<=phone") {
-            padding: 4px;
-            width: 16px;
-            height: 16px;
-          }
+          margin-left: 0;
+          border: 1px solid rgba(255, 250, 243, 0.28);
+          background: rgba(255, 250, 243, 0.12);
+          box-sizing: content-box;
+          display: block;
+          flex: 0 0 auto;
+          height: 17px;
+          padding: 8px;
+          width: 17px;
+          border-radius: 1px;
+          transition: transform 0.65s cubic-bezier(0.32, 0.72, 0, 1), background 0.65s cubic-bezier(0.32, 0.72, 0, 1), border-color 0.65s cubic-bezier(0.32, 0.72, 0, 1);
         }
         &:hover {
+          background: $plum;
+          transform: translateY(-2px);
           svg {
-            background: $black;
+            background: rgba(255, 250, 243, 0.22);
+            border-color: rgba(255, 250, 243, 0.46);
             color: $white;
+            transform: translate3d(4px, 0, 0);
           }
         }
+        &:active {
+          transform: translateY(0) scale(0.985);
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .main {
+    min-height: 100vh;
+    min-height: calc(var(--vh, 1vh) * 100);
+    min-height: 100dvh;
+    .main-image {
+      width: 100vw;
+      opacity: 0.28;
+      &:after {
+        background: linear-gradient(90deg, rgba(255, 250, 243, 0.98) 0%, rgba(255, 250, 243, 0.72) 62%, rgba(255, 250, 243, 0.3) 100%);
+      }
+    }
+    .row {
+      justify-content: center;
+      padding-top: 92px;
+      h2 {
+        font-size: clamp(2.42rem, 11vw, 3.9rem);
+        line-height: 1;
+        max-width: 90vw;
+        .line {
+          height: clamp(54px, 14vw, 72px);
+        }
+      }
+      .main-copy {
+        max-width: 86vw;
+      }
+    }
+  }
+}
+
+@media (max-width: 430px) {
+  .main {
+    min-height: 100vh;
+    min-height: calc(var(--vh, 1vh) * 100);
+    min-height: 100dvh;
+    .row {
+      padding-top: 98px;
+      .main-eyebrow {
+        margin-top: 0;
+      }
+      h2 {
+        font-size: 2.82rem;
+        .line {
+          height: 56px;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 1440px) and (max-height: 820px) {
+  .main {
+    min-height: 100vh;
+    min-height: calc(var(--vh, 1vh) * 100);
+    min-height: 100dvh;
+    .row {
+      padding-top: 86px;
+      .main-eyebrow {
+        margin-bottom: 10px;
+      }
+      h2 {
+        font-size: clamp(2.65rem, 4.35vw, 4.7rem);
+        .line {
+          height: 78px;
+        }
+      }
+      .main-copy {
+        margin: 10px 0 16px;
+        line-height: 1.55;
       }
     }
   }

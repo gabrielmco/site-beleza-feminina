@@ -5,7 +5,7 @@ const Approach = () => {
     <div className='page'>
       <div className='container'>
         <div className='row'>
-          <h3>This is the approach page</h3>
+          <h3>Esta é a página de Abordagem</h3>
         </div>
       </div>
     </div>

@@ -1,0 +1,549 @@
+.velora-section {
+  background: $white;
+  color: $black;
+  padding: 112px 0;
+  overflow: hidden;
+  @include media("<=tablet") {
+    padding: 86px 0;
+  }
+  @include media("<=phone") {
+    padding: 68px 0;
+  }
+  h2 {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(2.35rem, 4.4vw, 4.9rem);
+    line-height: 0.96;
+    margin: 0;
+    color: $black;
+    text-wrap: balance;
+  }
+  p {
+    color: rgba(23, 17, 15, 0.68);
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+}
+
+.velora-kicker {
+  color: $rose;
+  display: inline-block;
+  font-size: 0.72rem;
+  letter-spacing: 0.19rem;
+  margin-bottom: 22px;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.velora-section-grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 72px;
+  align-items: center;
+  padding: 0 32px;
+  @include media("<=tablet") {
+    grid-template-columns: 1fr;
+    gap: 38px;
+  }
+  @include media("<=phone") {
+    padding: 0 16px;
+  }
+}
+
+.velora-section-copy {
+  max-width: 560px;
+}
+
+.velora-image-shell {
+  background: rgba(255, 255, 255, 0.42);
+  border-radius: 2px;
+  padding: 0;
+  box-shadow: 0 24px 82px rgba(79, 48, 50, 0.12);
+  overflow: hidden;
+  img {
+    width: 100%;
+    aspect-ratio: 1.24;
+    display: block;
+    object-fit: cover;
+    border-radius: 0;
+  }
+}
+
+.ritual-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  padding: 68px 32px 0;
+  @include media("<=tablet") {
+    grid-template-columns: 1fr;
+    padding-top: 34px;
+  }
+  @include media("<=phone") {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+.ritual-step {
+  background: transparent;
+  border-top: 1px solid rgba(79, 48, 50, 0.16);
+  border-radius: 0;
+  padding: 28px 0 0;
+  box-shadow: none;
+  > span {
+    color: $champagne;
+    display: block;
+    font-weight: 700;
+    letter-spacing: 0.14rem;
+    margin-bottom: 36px;
+  }
+  h3 {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 2rem;
+    margin: 0;
+  }
+}
+
+.velora-textures {
+  background: linear-gradient(135deg, #2a1d1b 0%, $plum 100%);
+  color: $white;
+  h2,
+  p {
+    color: $white;
+  }
+}
+
+.textures-layout {
+  display: grid;
+  grid-template-columns: 0.76fr 1.24fr;
+  gap: 0;
+  padding: 0 32px;
+  align-items: stretch;
+  @include media("<=tablet") {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  @include media("<=phone") {
+    padding: 0 16px;
+  }
+}
+
+.textures-panel {
+  border-radius: 2px;
+  padding: 34px 30px;
+  background: rgba(255, 250, 243, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(255, 250, 243, 0.12);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: clamp(360px, 34vw, 430px);
+  h2 {
+    font-size: clamp(2.25rem, 3.8vw, 4.12rem);
+  }
+  @include media("<=phone") {
+    padding: 30px 22px;
+  }
+}
+
+.texture-tags {
+  display: grid;
+  grid-template-columns: repeat(5, max-content);
+  gap: 6px;
+  margin-top: 34px;
+  @include media("<=desktop") {
+    grid-template-columns: repeat(3, max-content);
+  }
+  @include media("<=tablet") {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  span {
+    border-radius: 1px;
+    color: $white;
+    background: rgba(255, 250, 243, 0.12);
+    box-shadow: inset 0 0 0 1px rgba(255, 250, 243, 0.13);
+    font-size: 0.68rem;
+    padding: 9px 9px;
+    white-space: nowrap;
+  }
+}
+
+.textures-image {
+  align-self: stretch;
+  border-radius: 2px;
+  height: auto;
+  min-height: 0;
+  overflow: hidden;
+  position: relative;
+  @include media("<=phone") {
+    height: 320px;
+    min-height: 0;
+  }
+  img {
+    height: 100%;
+    width: 100%;
+    display: block;
+    object-fit: cover;
+    @include media(">phone") {
+      inset: 0;
+      position: absolute;
+    }
+  }
+}
+
+.velora-testimonials {
+  background: $white;
+  padding-bottom: 84px;
+}
+
+.testimonials-heading {
+  max-width: 980px;
+  padding: 0 32px 42px;
+  @include media("<=phone") {
+    padding: 0 16px 30px;
+  }
+  h2 {
+    max-width: 860px;
+  }
+}
+
+.testimonial-marquee {
+  cursor: grab;
+  overflow: hidden;
+  padding: 0 0 12px;
+  position: relative;
+  touch-action: pan-y;
+  user-select: none;
+  &.is-dragging {
+    cursor: grabbing;
+  }
+  &:before,
+  &:after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 13vw;
+    z-index: 2;
+    pointer-events: none;
+  }
+  &:before {
+    left: 0;
+    background: linear-gradient(90deg, $white, rgba(255, 250, 243, 0));
+  }
+  &:after {
+    right: 0;
+    background: linear-gradient(270deg, $white, rgba(255, 250, 243, 0));
+  }
+}
+
+.testimonial-track {
+  display: flex;
+  gap: 16px;
+  transform: translate3d(0, 0, 0);
+  width: max-content;
+  will-change: transform;
+}
+
+.testimonial-set {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 16px;
+}
+
+.testimonial-card {
+  background: linear-gradient(135deg, rgba(79, 48, 50, 0.96), rgba(42, 29, 27, 0.96));
+  border: 1px solid rgba(255, 250, 243, 0.13);
+  color: $white;
+  display: flex;
+  flex: 0 0 360px;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 236px;
+  padding: 28px;
+  position: relative;
+  @include media("<=phone") {
+    flex-basis: 286px;
+    min-height: 230px;
+    padding: 24px;
+  }
+  &:nth-child(3n + 2) {
+    background: linear-gradient(135deg, rgba(153, 108, 93, 0.96), rgba(79, 48, 50, 0.96));
+  }
+  &:nth-child(3n + 3) {
+    background: linear-gradient(135deg, rgba(91, 68, 58, 0.96), rgba(23, 17, 15, 0.96));
+  }
+  span {
+    color: rgba(255, 250, 243, 0.66);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.18rem;
+    text-transform: uppercase;
+  }
+  p {
+    color: $white;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 1.72rem;
+    line-height: 1.08;
+    margin: 32px 0;
+  }
+  strong {
+    color: rgba(255, 250, 243, 0.76);
+    font-size: 0.84rem;
+    letter-spacing: 0.12rem;
+    text-transform: uppercase;
+  }
+}
+
+.velora-manifesto {
+  background:
+    radial-gradient(circle at 80% 20%, rgba(201, 150, 142, 0.22), transparent 28%),
+    $white;
+}
+
+.manifesto-copy {
+  padding: 0 32px;
+  max-width: 1120px;
+  @include media("<=phone") {
+    padding: 0 16px;
+  }
+  p {
+    max-width: 620px;
+    margin-top: 28px;
+  }
+}
+
+.gallery-heading {
+  padding: 0 32px 34px;
+  @include media("<=phone") {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr 0.9fr 0.9fr;
+  gap: 26px;
+  padding: 0 32px;
+  @include media("<=tablet") {
+    grid-template-columns: 1fr;
+  }
+  @include media("<=phone") {
+    padding: 0 16px;
+  }
+  img {
+    width: 100%;
+    height: 470px;
+    object-fit: cover;
+    border-radius: 2px;
+    box-shadow: 0 20px 70px rgba(79, 48, 50, 0.1);
+    &:nth-child(2) {
+      height: 560px;
+      margin-top: 48px;
+      @include media("<=tablet") {
+        height: 470px;
+        margin-top: 0;
+      }
+    }
+    &:nth-child(4) {
+      margin-top: 32px;
+      @include media("<=tablet") {
+        margin-top: 0;
+      }
+    }
+    @include media("<=phone") {
+      height: 340px;
+    }
+  }
+}
+
+@media (max-width: 1440px) and (max-height: 820px) {
+  .velora-section {
+    padding: 82px 0;
+    h2 {
+      font-size: clamp(2.2rem, 3.9vw, 4rem);
+    }
+  }
+  .velora-section-grid,
+  .textures-layout {
+    gap: 38px;
+  }
+  .gallery-grid img {
+    height: 390px;
+    &:nth-child(2) {
+      height: 450px;
+      margin-top: 36px;
+    }
+  }
+}
+
+.velora-final {
+  padding-top: 64px;
+}
+
+.final-card {
+  margin: 0 32px;
+  border-radius: 2px;
+  min-height: 430px;
+  position: relative;
+  overflow: hidden;
+  background: $black;
+  color: $white;
+  @include media("<=phone") {
+    margin: 0 16px;
+    min-height: 360px;
+  }
+  &:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, rgba(23, 17, 15, 0.9), rgba(79, 48, 50, 0.48));
+  }
+  .final-card-media {
+    height: 100%;
+    width: 100%;
+    position: absolute;
+    inset: 0;
+    object-fit: cover;
+  }
+  .final-card-content {
+    min-height: 430px;
+    padding: 56px;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    @include media("<=phone") {
+      min-height: 360px;
+      padding: 34px 24px;
+    }
+  }
+  h2 {
+    color: $white;
+    max-width: 760px;
+  }
+  a {
+    align-items: center;
+    background: $white;
+    border-radius: 2px;
+    color: $black;
+    display: inline-flex;
+    font-weight: 700;
+    gap: 14px;
+    margin-top: 28px;
+    padding: 10px 10px 10px 22px;
+    text-decoration: none;
+    width: max-content;
+    transition: transform 0.65s cubic-bezier(0.32, 0.72, 0, 1), background 0.65s cubic-bezier(0.32, 0.72, 0, 1);
+    svg {
+      background: rgba(23, 17, 15, 0.08);
+      box-sizing: content-box;
+      display: block;
+      flex: 0 0 auto;
+      border-radius: 1px;
+      height: 17px;
+      padding: 8px;
+      width: 17px;
+      transition: transform 0.65s cubic-bezier(0.32, 0.72, 0, 1), background 0.65s cubic-bezier(0.32, 0.72, 0, 1);
+    }
+    &:hover {
+      background: $yellow;
+      svg {
+        background: rgba(23, 17, 15, 0.12);
+        transform: translate3d(4px, 0, 0);
+      }
+    }
+    &:active {
+      transform: scale(0.985);
+    }
+  }
+}
+
+.velora-footer {
+  background:
+    radial-gradient(circle at 18% 16%, rgba(201, 150, 142, 0.12), transparent 28%),
+    $black;
+  color: $white;
+  padding: 64px 0 46px;
+  .footer-grid {
+    align-items: start;
+    display: grid;
+    grid-template-columns: 1.3fr 0.75fr 0.75fr 0.9fr;
+    gap: 32px;
+    padding: 0 32px;
+    @include media("<=tablet") {
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+    }
+    @include media("<=phone") {
+      grid-template-columns: 1fr;
+      padding: 0 16px;
+    }
+  }
+  .footer-brand {
+    max-width: 440px;
+  }
+  strong {
+    display: block;
+    font-size: 1rem;
+    letter-spacing: 0.48rem;
+    margin-bottom: 18px;
+  }
+  p,
+  span,
+  a,
+  small {
+    color: rgba(255, 250, 243, 0.68);
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+  p {
+    margin: 0;
+    max-width: 430px;
+  }
+  .footer-links,
+  .footer-social,
+  .footer-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  nav {
+    background: transparent;
+    backdrop-filter: none;
+    height: auto;
+    left: auto;
+    overflow: visible;
+    position: static;
+    top: auto;
+    width: auto;
+    z-index: auto;
+  }
+  .footer-links > span,
+  .footer-social > span,
+  .footer-contact > span {
+    color: rgba(255, 250, 243, 0.42);
+    display: block;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.16rem;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+  a {
+    text-decoration: none;
+    transition: color 0.45s cubic-bezier(0.32, 0.72, 0, 1), transform 0.45s cubic-bezier(0.32, 0.72, 0, 1);
+    &:hover {
+      color: $white;
+      transform: translate3d(4px, 0, 0);
+    }
+    &:after {
+      display: none;
+    }
+  }
+  small {
+    display: block;
+    margin-top: 12px;
+  }
+}

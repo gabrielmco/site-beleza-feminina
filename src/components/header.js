@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { NavLink } from "react-router-dom";
 import { withRouter } from "react-router-dom";
-import { ReactComponent as UpArrow } from "../assets/up-arrow-circle.svg";
+import { UpArrow } from "./icons";
 import { openMenu, closeMenu } from "../animations/menuAnimations";
 
 // Define reducer
@@ -26,19 +26,24 @@ const Header = ({ history, dimensions }) => {
         <div className='row v-center space-between'>
           <div className='logo'>
             <NavLink to='/' exact>
-              AGENCY
+              VELORA
             </NavLink>
           </div>
-          <div className='nav-toggle'>
+          <div
+            className={`nav-toggle ${menuState.menuOpened ? "is-open" : ""}`}
+            onClick={() => setMenuState({ menuOpened: true })}>
             <div
-              onClick={() => setMenuState({ menuOpened: true })}
               className='hamburger-menu'>
+              <span></span>
               <span></span>
               <span></span>
             </div>
             <div
               className='hamburger-menu-close'
-              onClick={() => setMenuState({ menuOpened: false })}>
+              onClick={event => {
+                event.stopPropagation();
+                setMenuState({ menuOpened: false });
+              }}>
               <UpArrow />
             </div>
           </div>

@@ -1,7 +1,34 @@
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+# Velora Landing
 
-## Available Scripts
+Landing page editorial para a marca ficticia Velora, feita em React 16, Vite, Sass, GSAP e Lenis.
 
-In the project directory, you can run:
+O projeto usa assets WebP em `src/assets/velora/` para reduzir tempo de carregamento, reveal de texto com GSAP/ScrollTrigger e carrossel infinito controlado por JavaScript para evitar salto visual no fim do loop.
 
-### `yarn start`
+## Rodar localmente
+
+```bash
+npm install
+npm run start -- --host 127.0.0.1 --port 3011
+```
+
+Abra:
+
+```text
+http://127.0.0.1:3011/
+```
+
+## Build
+
+```bash
+npm run build
+```
+
+Os avisos atuais do Sass sobre `@import` e API legada nao bloqueiam a build.
+
+## Estrutura principal
+
+- `src/components/banner.js`: hero
+- `src/components/cases.js`: colecao
+- `src/components/veloraSections.js`: ritual, texturas, manifesto, galeria, carrossel, CTA e footer
+- `src/pages/home.js`: intro, Lenis, reveals GSAP e carrossel infinito
+- `src/assets/velora/`: fotografias editoriais otimizadas em WebP
