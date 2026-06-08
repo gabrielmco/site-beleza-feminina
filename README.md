@@ -1,5 +1,8 @@
 # Velora Landing
 
+![Hero Screenshot](hero-screenshot.png)
+
+
 Landing page editorial para a marca ficticia Velora, feita em React 16, Vite, Sass, GSAP e Lenis.
 
 O projeto usa assets WebP em `src/assets/velora/` para reduzir tempo de carregamento, reveal de texto com GSAP/ScrollTrigger e carrossel infinito controlado por JavaScript para evitar salto visual no fim do loop.
